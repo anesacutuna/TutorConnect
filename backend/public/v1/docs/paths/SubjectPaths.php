@@ -24,7 +24,10 @@ class SubjectPaths
 
     #[OA\Post(
         path: '/api/v1/subjects', tags: ['Subjects'], summary: 'Create subject', requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/SubjectInput')),
+        security: [['bearerAuth' => []]],
         responses: [
+            new OA\Response(response: 401, description: 'Authentication required', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
+            new OA\Response(response: 403, description: 'Insufficient permission', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 201, description: 'Created record', content: new OA\JsonContent(ref: '#/components/schemas/Subject')),
             new OA\Response(response: 400, description: 'Invalid input', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 500, description: 'Server error', content: new OA\JsonContent(ref: '#/components/schemas/ApiError'))
@@ -34,7 +37,10 @@ class SubjectPaths
 
     #[OA\Put(
         path: '/api/v1/subjects/{id}', tags: ['Subjects'], summary: 'Replace record', parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/SubjectInput')),
+        security: [['bearerAuth' => []]],
         responses: [
+            new OA\Response(response: 401, description: 'Authentication required', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
+            new OA\Response(response: 403, description: 'Insufficient permission', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 200, description: 'Updated record', content: new OA\JsonContent(ref: '#/components/schemas/Subject')),
             new OA\Response(response: 400, description: 'Invalid input', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 404, description: 'Record not found', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
@@ -45,7 +51,10 @@ class SubjectPaths
 
     #[OA\Patch(
         path: '/api/v1/subjects/{id}', tags: ['Subjects'], summary: 'Update record', parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))], requestBody: new OA\RequestBody(required: true, content: new OA\JsonContent(ref: '#/components/schemas/SubjectInput')),
+        security: [['bearerAuth' => []]],
         responses: [
+            new OA\Response(response: 401, description: 'Authentication required', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
+            new OA\Response(response: 403, description: 'Insufficient permission', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 200, description: 'Updated record', content: new OA\JsonContent(ref: '#/components/schemas/Subject')),
             new OA\Response(response: 400, description: 'Invalid input', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 404, description: 'Record not found', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
@@ -56,7 +65,10 @@ class SubjectPaths
 
     #[OA\Delete(
         path: '/api/v1/subjects/{id}', tags: ['Subjects'], summary: 'Delete record', parameters: [new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer'))],
+        security: [['bearerAuth' => []]],
         responses: [
+            new OA\Response(response: 401, description: 'Authentication required', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
+            new OA\Response(response: 403, description: 'Insufficient permission', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 200, description: 'Deleted record', content: new OA\JsonContent(ref: '#/components/schemas/Message')),
             new OA\Response(response: 400, description: 'Record cannot be deleted', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),
             new OA\Response(response: 404, description: 'Record not found', content: new OA\JsonContent(ref: '#/components/schemas/ApiError')),

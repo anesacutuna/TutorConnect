@@ -28,12 +28,29 @@
 ## Milestone 3
 
 ### AI tools and tasks
-- ChatGPT/Codex was used to add entity services, FlightPHP CRUD routes, JSON error handling, PHP-attribute OpenAPI documentation, Swagger UI, and the Open Library book-search service and frontend view.
-- Main prompt: “Upgrade the existing project structure for Milestone 3 and provide the whole updated structure for the same project folder.”
+- ChatGPT/Codex was used to create the services, FlightPHP CRUD routes, OpenAPI/Swagger documentation, and Open Library search feature.
+- Main prompt: “Upgrade the existing project structure for Milestone 3 and prepare the complete project in the same folder structure.”
 
-### AI errors noticed and corrected during review
-1. An initial `UserDao::get_all()` override did not match the paginated method signature added to `BaseDao`. Code review found the PHP inheritance mismatch; `UserDao::get_all()` was updated to accept the same optional pagination parameters.
-2. The first development-server router fallback handled files but not directories containing an `index.html`, which would prevent the Swagger UI directory URL from loading. The router was updated to pass such directories back to PHP's built-in server.
+### AI errors identified and corrected
+1. The AI used `OpenApi\Generator::scan()`, but the installed swagger-php version does not support that method. The Swagger error revealed the issue; the call was replaced with `(new OpenApi\Generator())->generate([__DIR__])`.
+2. The AI did not add `backend/public/v1/docs/` to Composer's classmap, so swagger-php reported “Skipping unknown” for the OpenAPI classes. The path was added to `composer.json`, and the autoloader was refreshed with `composer dump-autoload`.
+3. The AI first suggested a `flight.base_url` setting that did not fix the API path issue. The 404 response for `/api/v1` revealed the problem; `$_SERVER['SCRIPT_NAME'] = '/index.php'` was added to `server.php`, after which the API health endpoint worked.
 
-### Verification status
-- Source files and routes are prepared, but local `composer install`, API requests, Swagger generation, and a live Open Library search still need to be run in the student's environment. Record actual output and any further corrections after those checks.
+### Local verification
+- On the local PHP server, `GET /api/v1` returned a message confirming that the TutorConnect API was running.
+- Swagger UI loaded and displayed the documented API routes.
+- `GET /api/v1/books?q=algebra` returned status 200 and eight books; the results also appeared in the Learning books frontend view.
+- `GET /api/v1/subjects` returned status 200 and records from the MySQL database.
+- Subject test: `POST` returned 201, `PATCH` returned 200, and an invalid name (`A`) returned 400. DELETE was executed twice; the second request returned the expected 404 because the test record had already been deleted.
+- GET collection routes for the other entities were checked in Swagger and worked.
+- An Open Library outage has not yet been simulated to verify the user-friendly error message and error log.
+## Milestone 4
+
+### AI use
+- ChatGPT/Codex reviewed the supplied Milestone 3 archive and course materials and added authentication, authorization, request/error logging, connected frontend services and controllers, and API documentation.
+- User request: "MOZES LI SVE NADOGRADITI STO SE TRAZI ZA MILESTONE 4 I NARAVNO OSTAVITI I OVU STRUKTURU"
+- The implementation uses PHP's built-in HMAC functions for signed JWTs and the existing FlightPHP stack.
+- JavaScript syntax was checked with node --check. PHP and MySQL were unavailable in this workspace, so end-to-end verification remains pending.
+
+### Review notes
+The supplied example configuration had an empty db_port value. The example was corrected to 3306. The student should review the changes and record any additional real AI mistakes and corrections after local testing.

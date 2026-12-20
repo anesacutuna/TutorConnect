@@ -15,6 +15,7 @@ class BookingService extends BaseService
         $dao ??= new BookingDao(); parent::__construct($dao);
         $this->users = $users ?? new UserDao(); $this->tutors = $tutors ?? new TutorProfileDao(); $this->reviews = $reviews ?? new ReviewDao();
     }
+    public function for_student(int $id): array { return $this->dao->get_by_student_id($id); }
     protected function validate(array $data, ?array $current = null, bool $replace = false): array
     {
         $allowed = ['student_id', 'tutor_profile_id', 'starts_at', 'duration_minutes', 'status', 'notes'];

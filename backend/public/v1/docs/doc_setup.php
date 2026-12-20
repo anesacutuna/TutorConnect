@@ -121,3 +121,6 @@ class BookResultSchema {}
     new OA\Property(property: 'source', type: 'string', example: 'Open Library')
 ])]
 class BookSearchResultSchema {}
+
+#[OA\SecurityScheme(securityScheme: 'bearerAuth', type: 'http', scheme: 'bearer', bearerFormat: 'JWT')]
+class BearerSecurityScheme {}

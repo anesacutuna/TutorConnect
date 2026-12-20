@@ -10,6 +10,7 @@ class ReviewService extends BaseService
     {
         $dao ??= new ReviewDao(); parent::__construct($dao); $this->bookings = $bookings ?? new BookingDao();
     }
+    public function for_student(int $id): array { return $this->dao->get_by_student_id($id); }
     protected function validate(array $data, ?array $current = null, bool $replace = false): array
     {
         Validator::only($data, ['booking_id', 'rating', 'comment']);

@@ -17,8 +17,11 @@
       "rest/dao/",
       "rest/services/",
       "utils/",
-      "public/v1/docs/"
+      "public/v1/docs/",
+      "middleware/"
     ],
-    "files": ["utils/exceptions.php"]
+    "files": [
+      "utils/exceptions.php"
+    ]
   }
 }
