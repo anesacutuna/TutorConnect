@@ -44,6 +44,7 @@
 - Subject test: `POST` returned 201, `PATCH` returned 200, and an invalid name (`A`) returned 400. DELETE was executed twice; the second request returned the expected 404 because the test record had already been deleted.
 - GET collection routes for the other entities were checked in Swagger and worked.
 - An Open Library outage has not yet been simulated to verify the user-friendly error message and error log.
+
 ## Milestone 4
 
 ### AI use
@@ -53,4 +54,9 @@
 - JavaScript syntax was checked with node --check. PHP and MySQL were unavailable in this workspace, so end-to-end verification remains pending.
 
 ### Review notes
-The supplied example configuration had an empty db_port value. The example was corrected to 3306. The student should review the changes and record any additional real AI mistakes and corrections after local testing.
+The supplied example configuration had an empty db_port value. The example was corrected to 3306. Local testing was subsequently performed by the student. See the corrections below.
+
+### Local testing and corrections
+1. JWT setup: login returned 500 and error.log pointed to Token.php line 10. The error was consistent with the example secret still being configured. The local configuration needed a private random secret of at least 32 characters. After configuration, the student confirmed registration and login worked.
+2. Logout UI: the admin dashboard loaded after login but the navigation still showed login without a logout button. The student identified the missing navigation control, added the authenticated logout button and confirmed it worked.
+- Local checks also confirmed 401 without a token, 403 for a student accessing users, successful creation (201), and 400 for invalid input. Request and error log entries were inspected.
