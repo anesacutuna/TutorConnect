@@ -30,6 +30,23 @@ class UserService extends BaseService
         }
         return $out;
     }
+    public function admin_save(array $data, ?int $id, int $actor, bool $replace = false): array
+    {
+        $role = $data['role'] ?? null;
+        unset($data['role']);
+        if ($role !== null && !in_array($role, [Roles::ADMIN, Roles::STUDENT], true)) {
+            throw new ValidationException('Invalid role.');
+        }
+        if ($id === $actor && $role !== null && $role !== Roles::ADMIN) {
+            throw new ValidationException('You cannot remove your own administrator role.');
+        }
+        $row = $id === null ? $this->add($data) : ($data ? $this->update($data, $id, $replace) : $this->get_by_id($id));
+        if ($role !== null) {
+            $this->dao->update(['role' => $role], (int) $row['id']);
+            $row = $this->get_by_id((int) $row['id']);
+        }
+        return $row;
+    }
     protected function before_delete(int $id): void
     {
         $count = $this->bookings->count_by('student_id', $id);

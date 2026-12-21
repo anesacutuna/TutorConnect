@@ -69,7 +69,7 @@ class BookResourceService
             return ['query' => $query, 'count' => count($books), 'books' => $books, 'source' => 'Open Library'];
         } catch (Throwable $error) {
             Logger::error('Open Library request failed', ['type' => get_class($error), 'detail' => $error->getMessage()]);
-            throw new HttpException('Book search is temporarily unavailable. Please try again later. TutorConnect remains available.', 500);
+            throw new HttpException('Book search is temporarily unavailable. Please try again later. TutorConnect remains available.', 503);
         }
     }
 }

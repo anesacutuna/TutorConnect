@@ -1,23 +1,22 @@
 <?php
-// Lab 05 pattern: routes only read the request, call a service, and return JSON.
 Flight::route('GET /api/v1/bookings', function () {
-    Flight::json(Flight::booking_service()->get_all());
-});
+    Flight::json((new AccessService(Flight::get('user')))->all('bookings'));
+})->addMiddleware(new AuthMiddleware());
 Flight::route('GET /api/v1/bookings/@id:[0-9]+', function ($id) {
-    Flight::json(Flight::booking_service()->get_by_id((int) $id));
-});
+    Flight::json((new AccessService(Flight::get('user')))->get('bookings', (int) $id));
+})->addMiddleware(new AuthMiddleware());
 Flight::route('POST /api/v1/bookings', function () {
     $data = Flight::request()->data->getData();
-    Flight::json(Flight::booking_service()->add($data), 201);
-});
+    Flight::json((new AccessService(Flight::get('user')))->create('bookings', $data), 201);
+})->addMiddleware(new AuthMiddleware());
 Flight::route('PUT /api/v1/bookings/@id:[0-9]+', function ($id) {
     $data = Flight::request()->data->getData();
-    Flight::json(Flight::booking_service()->update($data, (int) $id, true));
-});
+    Flight::json((new AccessService(Flight::get('user')))->update('bookings', (int) $id, $data, true));
+})->addMiddleware(new AuthMiddleware());
 Flight::route('PATCH /api/v1/bookings/@id:[0-9]+', function ($id) {
     $data = Flight::request()->data->getData();
-    Flight::json(Flight::booking_service()->update($data, (int) $id));
-});
+    Flight::json((new AccessService(Flight::get('user')))->update('bookings', (int) $id, $data, false));
+})->addMiddleware(new AuthMiddleware());
 Flight::route('DELETE /api/v1/bookings/@id:[0-9]+', function ($id) {
-    Flight::json(Flight::booking_service()->delete((int) $id));
-});
+    Flight::json((new AccessService(Flight::get('user')))->remove('bookings', (int) $id));
+})->addMiddleware(new AuthMiddleware());

@@ -5,6 +5,7 @@ abstract class BaseService
 {
     public function __construct(protected BaseDao $dao) {}
     protected function output(array $row): array { return $row; }
+    public function count_all(): int { return $this->dao->count_all(); }
     public function get_all(): array { return array_map(fn($row) => $this->output($row), $this->dao->get_all()); }
     public function get_by_id(int $id): array
     {

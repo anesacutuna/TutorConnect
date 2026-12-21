@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TutorConnect helps students find tutors and plan lessons.">
+  <meta name="theme-color" content="#174b43">
+  <title>TutorConnect | Find support that fits</title>
+  <link rel="icon" href="assets/images/tutorconnect.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="navbar navbar-expand-lg navbar-light site-nav sticky-top" aria-label="Main navigation">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home" aria-label="TutorConnect home">
+        <img src="assets/images/tutorconnect.svg" width="36" height="36" alt="">
+        <span>Tutor<span class="brand-accent">Connect</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primary-navigation" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="primary-navigation">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#tutors">Find a tutor</a></li>
+          <li class="nav-item"><a class="nav-link" href="#subjects">Subjects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resources">Learning books</a></li>
+          <li class="nav-item" data-auth="yes" hidden><a class="nav-link" href="#bookings">My lessons</a></li>
+          <li class="nav-item" data-auth="yes" hidden><a class="nav-link" href="#reviews">My reviews</a></li><li class="nav-item" data-auth="admin" hidden><a class="nav-link" href="#admin">Admin dashboard</a></li>
+          <li class="nav-item ms-lg-2" data-auth="no"><a class="btn btn-outline-brand btn-sm" href="#login">Log in</a></li>
+          <li class="nav-item ms-lg-2" data-auth="no"><a class="btn btn-brand btn-sm" href="#register">Join free</a></li>
+          <li class="nav-item" data-auth="yes" hidden><button id="logout-button" type="button" class="btn btn-outline-brand btn-sm">Log out</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div id="app-message" class="alert alert-info container-xl mt-3" role="status" hidden></div>
+  <main id="main-content" tabindex="-1" aria-busy="true">
+    <div class="container py-5" role="status">Loading TutorConnect…</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container-xl d-flex flex-column flex-md-row justify-content-between gap-3">
+      <div><strong>TutorConnect</strong><p class="mb-0 small">Find the support to make your next step.</p></div>
+      <div class="d-flex gap-3"><a href="#about">About</a><a href="#login">Log in</a><a href="#register">Register</a></div>
+      <p class="small mb-0">IT 2001 Web Programming · Connected application</p>
+    </div>
+  </footer>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="utils/config.js"></script>
+  <script src="utils/auth.js"></script>
+  <script src="assets/js/rest-client.js"></script>
+  <script src="services/AuthService.js"></script>
+  <script src="services/UserService.js"></script>
+  <script src="services/SubjectService.js"></script>
+  <script src="services/TutorProfileService.js"></script>
+  <script src="services/BookingService.js"></script>
+  <script src="services/ReviewService.js"></script>
+  <script src="services/BookService.js"></script>
+  <script src="js/controllers/CrudController.js"></script>
+  <script src="js/controllers/Pages.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

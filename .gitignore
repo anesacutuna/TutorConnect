@@ -1,0 +1,19 @@
+# Local configuration and secrets
+/backend/config/config.php
+/backend/config/*.local.php
+.env
+.env.*
+!.env.example
+
+# Runtime logs
+/backend/logs/*
+!/backend/logs/.gitkeep
+
+# Dependencies
+/backend/vendor/
+/vendor/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
